@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Care — ຂໍ້ມູນສຸຂະພາບ ແລະ ແຫຼ່ງອ້າງອີງ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f2;--card:#fff;--ink:#253329;--muted:#526256;--green:#236d39;--line:#d6e3d7;--warning:#a52323}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Lao',system-ui,sans-serif;line-height:1.9}header,footer{background:#25472f;color:white;padding:28px 20px;text-align:center}h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0}header p{margin:8px 0}nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:14px;background:var(--card);border-bottom:1px solid var(--line)}a{color:var(--green);text-underline-offset:4px}a:focus-visible{outline:3px solid #d99500;outline-offset:4px}main{max-width:920px;margin:auto;padding:16px}section{background:var(--card);padding:24px;margin:20px 0;border-radius:14px;border:1px solid var(--line);scroll-margin-top:20px}h2{color:var(--green);font-size:1.35rem;margin-top:0}h3{font-size:1.1rem}li{margin:10px 0}.note{color:var(--muted)}.warning{border-inline-start:6px solid var(--warning)}.warning h2{color:var(--warning)}.refs li{overflow-wrap:anywhere}footer p{margin:6px} @media(prefers-color-scheme:dark){:root{--bg:#151d17;--card:#202b23;--ink:#edf5ef;--muted:#bacabc;--green:#9cdda9;--line:#405044;--warning:#ffabab}}@media print{nav{display:none}body{background:white;color:black}section{break-inside:avoid}a{color:black}header,footer{background:white;color:black}}
+
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#d99500,var(--green));z-index:50}
+nav{position:sticky;top:0;z-index:40}a{transition:color .2s}nav a{padding:2px 10px;border-radius:99px}nav a.on{background:var(--green);color:var(--card)}
+section{scroll-margin-top:70px}.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
+.hero-pets{display:inline-block;font-size:2.4rem;animation:bob 2s ease-in-out infinite}.hero-pets:nth-child(2){animation-delay:.4s}@keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip,.btn{font:inherit;border:1px solid var(--green);background:var(--card);color:var(--green);border-radius:99px;padding:4px 16px;cursor:pointer}.chip[aria-pressed=true],.btn{background:var(--green);color:var(--card);font-weight:600}.btn:hover{filter:brightness(1.1)}
+#q{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}#q:focus{border-color:var(--green);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}.fc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.7;animation:pop .3s}.fc b{display:block}.fc.high{border-inline-start:6px solid var(--warning)}.fc.mid{border-inline-start:6px solid #d99500}.fc small{color:var(--muted)}@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:8px 0;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .15s}.opt:hover:not(:disabled){transform:translateX(6px);border-color:var(--green)}.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 22%,transparent)}.opt.no{border-color:var(--warning);animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.meter{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}#fb{min-height:2em;font-weight:600}
+#top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:var(--card);font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}#top.show{opacity:1;pointer-events:auto}
+.fall{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;z-index:60;animation:fall 2.2s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media print{#bar,#top{display:none}.js .rv{opacity:1;transform:none}nav{position:static}}
+</style>
+</head>
+<body><div id="bar"></div>
+<header><h1><span class="hero-pets">🐶</span> Pet Care <span class="hero-pets">🐱</span></h1><p>ຄູ່ມືສຸຂະພາບ ແລະ ຄວາມປອດໄພສຳລັບໝາ ແລະ ແມວ</p></header>
+<nav aria-label="ເມນູຫຼັກ"><a href="#vaccines">ວັກຊີນ</a><a href="#food">ອາຫານ</a><a href="#emergency">ເຫດສຸກເສີນ</a><a href="#checker">ກວດອາຫານ</a><a href="#home">ອັນຕະລາຍໃນເຮືອນ</a><a href="#medicine">ການໃຊ້ຢາ</a><a href="#game">ເກມ</a><a href="#references">ແຫຼ່ງອ້າງອີງ</a></nav>
+<main>
+<section><h2>ກ່ອນນຳຂໍ້ມູນໄປໃຊ້</h2><p>ໜ້ານີ້ຮວບຮວມເນື້ອຫາປັບປຸງສຳລັບ Pet Care. ຂໍ້ມູນເປັນຄວາມຮູ້ທົ່ວໄປ ບໍ່ແທນການກວດວິນິດໄສ ຫຼື ການຮັກສາຈາກສັດຕະວະແພດ. ການດູແລຄວນປັບຕາມອາຍຸ ສຸຂະພາບ ແລະ ຄວາມສ່ຽງຂອງສັດແຕ່ລະໂຕ.</p></section>
+<section id="vaccines"><h2>💉 ວັກຊີນ</h2><p>ສັດຕະວະແພດຈະກຳນົດວັກຊີນ ແລະ ເຂັມກະຕຸ້ນຕາມອາຍຸ ຄວາມສ່ຽງ ຊະນິດວັກຊີນ ແລະ ຂໍ້ກຳນົດໃນທ້ອງຖິ່ນ. ບໍ່ຄວນເຂົ້າໃຈວ່າວັກຊີນທຸກຊະນິດຕ້ອງສັກທຸກປີ ເພາະບາງຊະນິດມີໄລຍະກະຕຸ້ນດົນກວ່າໜຶ່ງປີ.</p><p>ລູກໝາ ແລະ ລູກແມວມັກເລີ່ມຊຸດວັກຊີນໃນຊ່ວງອາຍຸ 6–8 ອາທິດ. ຄວນນຳປະຫວັດວັກຊີນໄປໃຫ້ສັດຕະວະແພດກວດ ແລະ ກຳນົດນັດຄັ້ງຕໍ່ໄປ. <a href="#ref1">[1]</a></p></section>
+<section id="food"><h2>🍽️ ອາຫານ ແລະ ສານພິດ</h2><h3>ອາຫານປຽກສຳລັບແມວ</h3><p>ອາຫານປຽກຊ່ວຍເພີ່ມນ້ຳທີ່ແມວໄດ້ຮັບຈາກອາຫານ. ບໍ່ຄວນອ້າງວ່າອາຫານປຽກທຸກຊະນິດປ້ອງກັນ ຫຼື ຮັກສາໂລກໄຕໄດ້. ຖ້າແມວມີໂລກໄຕ ຄວນປຶກສາສັດຕະວະແພດເລື່ອງອາຫານທີ່ເໝາະສົມ. <a href="#ref3">[3]</a></p><h3>ອັນຕະລາຍບໍ່ໄດ້ມີກົນໄກດຽວກັນ</h3><ul><li><strong>ຫົວຜັກບົ່ວ ແລະ ຜັກທຽມ</strong> ສາມາດທຳລາຍເມັດເລືອດແດງ ແມວໄວຕໍ່ສານນີ້ຫຼາຍກວ່າ ແຕ່ໝາກໍມີຄວາມສ່ຽງຕາມປະລິມານທີ່ກິນ. <a href="#ref2">[2]</a></li><li><strong>ໝາກອະງຸ່ນ ແລະ ລູກເກດ</strong> ມີຫຼັກຖານວ່າອາດເຮັດໃຫ້ໝາໄຕວາຍ. ບໍ່ຄວນສະຫຼຸບວ່າຜົນໃນແມວເປັນກົນໄກດຽວກັນ ຫຼື ເຂົ້າໃຈວ່າປອດໄພສຳລັບແມວ. <a href="#ref2">[2]</a></li><li><strong>ດອກລິລລີ່ບາງກຸ່ມ</strong> ອາດເຮັດໃຫ້ແມວໄຕວາຍຮຸນແຮງ. <a href="#ref6">[6]</a></li></ul><h3>ອາຫານ ແລະ ເຄື່ອງດື່ມອື່ນທີ່ຄວນລະວັງ</h3><ul>
+<li><strong>ຊັອກໂກແລັດ, ກາເຟ ແລະ ຄາເຟອີນ</strong> ມີສານກຸ່ມ methylxanthine ທີ່ອາດເຮັດໃຫ້ຮາກ ຖອກທ້ອງ ຫອບ ຫົວໃຈເຕັ້ນຜິດປົກກະຕິ ສັ່ນ ຊັກ ຫຼື ເສຍຊີວິດ. ຊັອກໂກແລັດດຳ ແລະ ຜົງໂກໂກ້ມີຄວາມສ່ຽງສູງກວ່າຊັອກໂກແລັດຂາວ. <a href="#ref2">[2]</a></li>
+<li><strong>Xylitol</strong> (ສານໃຫ້ຄວາມຫວານໃນ chewing gum, ລູກອມ, ຂະໜົມ ແລະ ຢາຖູແຂ້ວບາງຜະລິດຕະພັນ) ອາດເຮັດໃຫ້ນ້ຳຕານໃນເລືອດຕ່ຳ ແລະ ຕັບເສຍຫາຍໃນໝາ. ອາການເບື້ອງຕົ້ນຄື ຮາກ ອ່ອນເພຍ ແລະ ເດີນຊ້ຽງ ແລະ ອາດຕໍ່ເນື່ອງເປັນອາການຊັກ. <a href="#ref2">[2]</a> <a href="#ref6">[6]</a></li>
+<li><strong>ເຫຼົ້າ ແລະ ແປ້ງຂະໜົມປັງດິບ</strong> ເຫຼົ້າດູດຊຶມໄວ ແລະ ອາດເຮັດໃຫ້ຫາຍໃຈລຳບາກ ສັ່ນ ຫຼື ໝົດສະຕິ. ແປ້ງປັງດິບອາດຟູໃນກະເພາະ ເຮັດໃຫ້ທ້ອງອືດ ແລະ ອາດບິດ ເຊິ່ງເປັນເຫດສຸກເສີນ. <a href="#ref2">[2]</a></li>
+<li><strong>ໝາກມາກາເດເມຍ</strong> ອາດເຮັດໃຫ້ໝາອ່ອນເພຍ ເດີນຊ້ຽງ ຮາກ ສັ່ນ ແລະ ໂຕຮ້ອນຜິດປົກກະຕິ. ຖ້າກິນຖົ່ວອື່ນໆທີ່ມີໄຂມັນສູງ ອາດເຮັດໃຫ້ຮາກ ຖອກທ້ອງ ແລະ ຕັບອ່ອນອັກເສບໃນສັດບາງໂຕ. <a href="#ref2">[2]</a></li>
+<li><strong>ເນື້ອ ແລະ ໄຂ່ດິບ ຫຼື ສຸກບໍ່ທົ່ວ</strong> ອາດມີເຊື້ອ Salmonella ແລະ E. coli ທີ່ເປັນອັນຕະລາຍທັງຕໍ່ສັດ ແລະ ຄົນ. <a href="#ref2">[2]</a></li>
+<li><strong>ກະດູກ</strong> ອາດເຮັດໃຫ້ເກີດບາດແຜ ຫຼື ລຳໄສ້ອຸດຕັນ ເຊິ່ງບາງກໍລະນີຕ້ອງຜ່າຕັດ. ເມັດອະໂວກາໂດ ແລະ ແກນສາລີກໍອາດຕິດໃນລຳຄໍ ຫຼື ລຳໄສ້ໄດ້. <a href="#ref2">[2]</a> <a href="#ref6">[6]</a></li>
+<li><strong>ນົມ ແລະ ຜະລິດຕະພັນນົມ</strong> ສັດລ້ຽງມີເອັນໄຊມ໌ lactase ໜ້ອຍ ຈຶ່ງອາດຖອກທ້ອງ ຫຼື ທ້ອງເສຍ. <strong>ເກືອ ຫຼື ອາຫານເຄັມຫຼາຍ</strong> ອາດເຮັດໃຫ້ຫິວນ້ຳ ຍ່ຽວຫຼາຍ ແລະ ໃນກໍລະນີຮຸນແຮງອາດຮາກ ສັ່ນ ຫຼື ຊັກ. <a href="#ref2">[2]</a></li>
+<li><strong>ໝາກສົ້ມ (citrus)</strong> ການກິນເນື້ອໝາກໄມ້ໜ້ອຍໜຶ່ງມັກເຮັດໃຫ້ທ້ອງຕຶງເລັກນ້ອຍ ແຕ່ເປືອກ ໃບ ແລະ ເມັດມີນ້ຳມັນທີ່ອາດລະຄາຍເຄືອງຖ້າກິນຫຼາຍ. <a href="#ref2">[2]</a></li>
+<li><strong>ອະໂວກາໂດ</strong> ເປັນອັນຕະລາຍຮຸນແຮງໂດຍສະເພາະຕໍ່ນົກ ແລະ ກະຕ່າຍ (ອາດເຮັດໃຫ້ຫົວໃຈເສຍຫາຍ ແລະ ເສຍຊີວິດ). ສຳລັບໝາ ແລະ ແມວ ເປັນພິດເລັກນ້ອຍ. <a href="#ref2">[2]</a> <a href="#ref6">[6]</a></li>
+<li><strong>ເມັດຂອງໝາກໄມ້ກຸ່ມ Prunus</strong> (ເຊັ່ນ ເຊີຣີ ພີດ ພລຳ) ມີສານ cyanide ແຕ່ພິດຈາກ cyanide ພົບໄດ້ຍາກ ເວັ້ນແຕ່ສັດກິນເມັດຫຼາຍ ແລະ ເຄີ້ວຈົນແຕກ. ຄວາມສ່ຽງທີ່ໃຫຍ່ກວ່າຄືເມັດອຸດຕັນລຳໄສ້. <a href="#ref6">[6]</a></li></ul>
+<p class="note">ຄວາມຮຸນແຮງຂຶ້ນກັບຊະນິດສັດ ປະລິມານທີ່ກິນ ແລະ ນ້ຳໜັກຕົວ. ຖ້າສົງໄສວ່າສັດກິນ ໃຫ້ບັນທຶກຊະນິດ ແລະ ປະລິມານທີ່ກິນ ແລ້ວຕິດຕໍ່ສັດຕະວະແພດ.</p></section>
+<section id="checker"><h2>🔍 ກວດອາຫານ: ສັດຂອງເຮົາກິນໄດ້ບໍ?</h2><p class="note">ພິມຊື່ ຫຼື ເລືອກຊະນິດສັດ ເພື່ອກັ່ນຕອງລາຍການ. ຂໍ້ມູນຈາກ ASPCA ແລະ FDA ບໍ່ແທນຄຳແນະນຳຂອງສັດຕະວະແພດ.</p>
+<input id="q" type="search" placeholder="ຄົ້ນຫາ ເຊັ່ນ ຊັອກໂກແລັດ, ນົມ, ອະງຸ່ນ..." aria-label="ຄົ້ນຫາອາຫານ">
+<div class="chips" role="group" aria-label="ຊະນິດສັດ"><button class="chip" data-s="all" aria-pressed="true">ທັງໝົດ</button><button class="chip" data-s="d" aria-pressed="false">🐶 ໝາ</button><button class="chip" data-s="c" aria-pressed="false">🐱 ແມວ</button><button class="chip" data-s="o" aria-pressed="false">🐦🐰 ນົກ/ກະຕ່າຍ</button></div>
+<div class="grid" id="res" aria-live="polite"></div><p class="note" id="cnt"></p></section>
+<section id="emergency" class="warning"><h2>🚑 ເຫດສຸກເສີນສຳລັບໝາ ແລະ ແມວ</h2><ul><li><strong>ແມວເບັ່ງຍ່ຽວແຕ່ຍ່ຽວບໍ່ອອກ</strong> ຕ້ອງພາໄປຫາສັດຕະວະແພດທັນທີ. <a href="#ref4">[4]</a></li><li><strong>ສົງໄສວ່າແມວກິນດອກລິລລີ່ ເກສອນ ຫຼື ນ້ຳໃນແຈກັນ</strong> ໃຫ້ຕິດຕໍ່ສັດຕະວະແພດທັນທີ ຢ່າລໍຖ້າໃຫ້ມີອາການ. <a href="#ref6">[6]</a></li><li><strong>ສົງໄສວ່າກິນຢາ ຫຼື ສານພິດ</strong> ໃຫ້ຕິດຕໍ່ສັດຕະວະແພດ ແລະ ນຳບັນຈຸພັນ ຫຼື ຮູບຖ່າຍຂອງສິ່ງນັ້ນໄປນຳ. <a href="#ref6">[6]</a></li><li><strong>ສົງໄສວ່າກິນຊັອກໂກແລັດ, xylitol, ເຫຼົ້າ ຫຼື ແປ້ງປັງດິບ</strong> ໃຫ້ບັນທຶກຊະນິດ ແລະ ປະລິມານທີ່ກິນ ແລ້ວຕິດຕໍ່ສັດຕະວະແພດທັນທີ. <a href="#ref2">[2]</a></li><li><strong>ຖົງຂະໜົມເຄືອບເງົາ (mylar)</strong> ອາດຫໍ່ຈົມູກ ແລະ ປາກຂອງໝາ ເຮັດໃຫ້ຫາຍໃຈບໍ່ອອກ ໃຫ້ເອົາຖົງອອກທັນທີ ແລະ ພາໄປຫາສັດຕະວະແພດຖ້າມີອາການຜິດປົກກະຕິ. <a href="#ref6">[6]</a></li></ul><p class="note">ຄວນບັນທຶກເບີໂທ ແລະ ທີ່ຢູ່ຄລີນິກສັດສຸກເສີນໃນພື້ນທີ່ໄວ້ລ່ວງໜ້າ.</p></section>
+<section id="home"><h2>🏠 ອັນຕະລາຍໃນເຮືອນ ແລະ ສວນ</h2><p>ສັດລ້ຽງ ໂດຍສະເພາະໝາ ມັກກິນສິ່ງທີ່ບໍ່ແມ່ນອາຫານ. ການ “ເຮັດເຮືອນໃຫ້ປອດໄພສຳລັບສັດ” ຄືກັບການປ້ອງກັນເຮືອນສຳລັບເດັກນ້ອຍ. <a href="#ref6">[6]</a></p>
+<h3>ສິ່ງຂອງທີ່ບໍ່ແມ່ນອາຫານ</h3><ul><li>ນ້ຳຢາກັນເຢັນຫ້ອງເຄື່ອງ (antifreeze), ຢາຂ້າແມງໄມ້ ແລະ ຢາຂ້າຫຍ້າ, ປຸ໋ຍສວນ, ຢາເບື່ອໜູ</li><li>ນ້ຳຢາທຳຄວາມສະອາດໃນຄົວເຮືອນ (ເຊັ່ນ ນ້ຳຢາຟອກຂາວ), ສານເຄມີສະລອຍນ້ຳ, ສີ ແລະ ນ້ຳຢາລະລາຍ, ລູກເໝັນກັນແມງ (mothball)</li><li>ແຜ່ນປັບຜ້ານຸ່ມ ແລະ ເປືອກໂກໂກ້ຄຸມດິນ (cocoa mulch)</li><li>ຢາສູບ ລວມທັງບຸຫຼີ່ໄຟຟ້າ ແລະ ນ້ຳຢາຂອງມັນ</li></ul>
+<p>ຢາກຳຈັດເຫັບ-ໝັດສຳລັບໝາ ອາດເປັນອັນຕະລາຍຮຸນແຮງຕໍ່ແມວ ຫຼື ສັດຊະນິດອື່ນ ຈຶ່ງຄວນໃຊ້ສະເພາະຜະລິດຕະພັນທີ່ເໝາະກັບຊະນິດສັດ. <a href="#ref6">[6]</a></p>
+<h3>ພືດ ແລະ ດອກໄມ້</h3><p>ບາງຊະນິດທີ່ FDA ລະບຸວ່າອາດເປັນອັນຕະລາຍ (ຊື່ພາສາອັງກິດ): Aloe vera, Amaryllis, Azalea / Rhododendron, Castor bean, Chrysanthemum, English ivy, Golden pothos, Hibiscus, Hydrangea, Kalanchoe, Oleander, Philodendron, Poinsettia, Sago palm, Tulip / Hyacinth (ໂດຍສະເພາະຫົວ), Daffodil, ແລະ ລິລລີ່ຫຼາຍຊະນິດ. <a href="#ref6">[6]</a></p>
+<p class="note">ຄວາມເປັນພິດຂຶ້ນກັບຊະນິດສັດ ປະລິມານ ແລະ ສ່ວນຂອງພືດທີ່ກິນ (ຫົວ ໃບ ຫຼື ດອກ). ບາງຊະນິດພິດເລັກນ້ອຍ ແຕ່ບາງຊະນິດເຮັດໃຫ້ເຈັບປ່ວຍຮຸນແຮງ ຫຼື ເສຍຊີວິດ. ຖ້າສົງໄສວ່າສັດກິນ ໃຫ້ຕິດຕໍ່ສັດຕະວະແພດ ຫຼື ສູນພິດວິທະຍາສັດທັນທີ ຢ່າລໍຖ້າ. <a href="#ref6">[6]</a></p></section>
+<section id="medicine" class="warning"><h2>💊 ຄວາມປອດໄພໃນການໃຊ້ຢາ</h2><p>ຢ່າໃຫ້ຢາຂອງຄົນ ຫຼື ຢາຂອງສັດໂຕອື່ນ ໂດຍບໍ່ມີຄຳແນະນຳຈາກສັດຕະວະແພດ. <strong>ຢາພາຣາເຊຕາມອນ (acetaminophen) ອາດເຮັດໃຫ້ແມວເສຍຊີວິດໄດ້.</strong> <a href="#ref6">[6]</a></p><p>ຢາແກ້ປວດຂອງຄົນກຸ່ມ NSAID ເຊັ່ນ aspirin, ibuprofen ແລະ naproxen ອາດບໍ່ເໝາະ ແລະ ອາດເປັນອັນຕະລາຍຕໍ່ສັດລ້ຽງ. ຢາກຳຈັດເຫັບ-ໝັດສຳລັບໝາກໍບໍ່ຄວນໃຊ້ກັບແມວ. <a href="#ref6">[6]</a></p></section>
+<section id="game"><h2>🎮 ເກມທົດສອບຄວາມຮູ້</h2><p class="note">ຄຳຖາມອີງຕາມຂໍ້ມູນໃນໜ້ານີ້ ແລະ ແຍກຊະນິດສັດຊັດເຈນ. ຄຳຕອບບໍ່ໃຊ້ຄຳວ່າ “ປອດໄພ” ໂດຍບໍ່ມີເງື່ອນໄຂ. <a href="#ref5">[5]</a></p>
+<div id="qz"><div class="meter"><i id="pg"></i></div><h3 id="qt"></h3><div id="qo"></div><p id="fb" aria-live="polite"></p><button class="btn" id="nx" hidden>ຕໍ່ໄປ ➜</button></div></section>
+<section id="references"><h2>📚 ແຫຼ່ງອ້າງອີງ</h2><ol class="refs"><li id="ref1"><a href="https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf">WSAVA — Guidelines for the vaccination of dogs and cats (2024)</a></li><li id="ref2"><a href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets">ASPCA — People Foods to Avoid Feeding Your Pets</a></li><li id="ref3"><a href="https://www.vet.cornell.edu/departments/cornell-feline-health-center/health-information/feline-health-topics/how-often-should-you-feed-your-cat">Cornell Feline Health Center — How Often Should You Feed Your Cat?</a></li><li id="ref4"><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease">Cornell Feline Health Center — Feline Lower Urinary Tract Disease</a></li><li id="ref5"><a href="https://www.aspcapro.org/sites/default/files/apcc-food-magnet.pdf">ASPCApro — Pet food safety reference (PDF)</a></li><li id="ref6"><a href="https://www.fda.gov/animal-veterinary/animal-health-literacy/potentially-dangerous-items-your-pet">FDA — Potentially Dangerous Items for Your Pet</a></li></ol><p class="note">ຈັດທຳຈາກເນື້ອຫາ ແລະ ແຫຼ່ງອ້າງອີງທີ່ສະໜອງໃຫ້ ໃນວັນທີ 3 ທັນວາ 2026 ແລະ ເພີ່ມຂໍ້ມູນອາຫານ ແລະ ອັນຕະລາຍໃນເຮືອນຈາກ ASPCA ແລະ FDA (ໜ້າ FDA ລະບຸວ່າເນື້ອຫາປັບປຸງຫຼ້າສຸດ 28 ກຸມພາ 2023). ຄວນໃຫ້ສັດຕະວະແພດທົບທວນກ່ອນເຜີຍແຜ່.</p></section>
+</main><footer><p>© 2026 Pet Care</p><p>ຮັກ ແລະ ດູແລສັດລ້ຽງຢ່າງຮັບຜິດຊອບ</p></footer>
+<button id="top" aria-label="ກັບຂຶ້ນເທິງ">↑</button>
+<script>
+document.documentElement.classList.add("js");
+const $=x=>document.querySelector(x),$$=x=>[...document.querySelectorAll(x)];
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* progress bar + back to top */
+addEventListener("scroll",()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$("#bar").style.width=p*100+"%";$("#top").classList.toggle("show",h.scrollTop>600)},{passive:true});
+$("#top").onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+/* reveal + active nav */
+const secs=$$("main section");secs.forEach(x=>x.classList.add("rv"));
+const io=new IntersectionObserver(es=>es.forEach(t=>{if(t.isIntersecting){t.target.classList.add("in");$$("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+t.target.id))}}),{rootMargin:"-30% 0px -60% 0px"});
+const io2=new IntersectionObserver(es=>es.forEach(t=>t.isIntersecting&&t.target.classList.add("in")),{threshold:.05});
+secs.forEach(x=>{io.observe(x);io2.observe(x)});
+/* food checker */
+const F=[
+["ຊັອກໂກແລັດ","dc","high","ຊັອກໂກແລັດດຳ ແລະ ຜົງໂກໂກ້ສ່ຽງກວ່າຊັອກໂກແລັດຂາວ"],
+["ກາເຟ / ຄາເຟອີນ","dc","high","ຮວມຊາ ນ້ຳອັດລົມ ແລະ ເຄື່ອງດື່ມຊູກຳລັງ"],
+["ໝາກອະງຸ່ນ / ລູກເກດ","d","high","ອາດເຮັດໃຫ້ໄຕວາຍໃນໝາ. ຢ່າສະຫຼຸບວ່າແມວປອດໄພ"],
+["ຫົວຜັກບົ່ວ / ຜັກທຽມ","dc","high","ທຳລາຍເມັດເລືອດແດງ ແມວໄວກວ່າໝາ"],
+["Xylitol","d","high","ມີໃນ chewing gum ລູກອມ ຢາຖູແຂ້ວບາງຜະລິດຕະພັນ"],
+["ໝາກມາກາເດເມຍ","d","high","ອ່ອນເພຍ ເດີນຊ້ຽງ ຮາກ ສັ່ນ"],
+["ເຫຼົ້າ / ແປ້ງປັງດິບ","dc","high","ແປ້ງດິບຟູໃນກະເພາະ ອາດທ້ອງອືດ ແລະ ບິດ"],
+["ອະໂວກາໂດ","o","high","ສ່ຽງຕໍ່ຫົວໃຈ ແລະ ເສຍຊີວິດໃນນົກ ແລະ ກະຕ່າຍ"],
+["ອະໂວກາໂດ","dc","mid","ພິດເລັກນ້ອຍ ແຕ່ເມັດອາດຕິດລຳໄສ້"],
+["ດອກລິລລີ່","c","high","ອາດເຮັດໃຫ້ໄຕວາຍຮຸນແຮງ. ໂທຫາສັດຕະວະແພດທັນທີ"],
+["ພາຣາເຊຕາມອນ (acetaminophen)","c","high","ອາດເຮັດໃຫ້ແມວເສຍຊີວິດ"],
+["ນົມ / ຜະລິດຕະພັນນົມ","dc","mid","ອາດຖອກທ້ອງ ເພາະ lactase ໜ້ອຍ"],
+["ເກືອ / ອາຫານເຄັມ","dc","mid","ຫິວນ້ຳ ຍ່ຽວຫຼາຍ ຮຸນແຮງອາດຊັກ"],
+["ກະດູກ","dc","mid","ບາດແຜ ຫຼື ລຳໄສ້ອຸດຕັນ ອາດຕ້ອງຜ່າຕັດ"],
+["ເນື້ອ / ໄຂ່ດິບ","dc","mid","ມີຄວາມສ່ຽງເຊື້ອ Salmonella ແລະ E. coli"],
+["ໝາກສົ້ມ (citrus)","dc","mid","ເນື້ອໜ້ອຍໜຶ່ງ ມັກທ້ອງຕຶງເລັກນ້ອຍ ເປືອກ/ເມັດລະຄາຍເຄືອງ"]];
+const L={high:"⛔ ອັນຕະລາຍ",mid:"⚠️ ລະວັງ"},N={d:"🐶",c:"🐱",o:"🐦🐰"};
+let sp="all";
+function draw(){const q=$("#q").value.trim().toLowerCase(),r=F.filter(f=>(sp==="all"||f[1].includes(sp))&&f[0].toLowerCase().includes(q)),b=$("#res");
+b.textContent="";r.forEach(f=>{const d=document.createElement("div");d.className="fc "+f[2];d.innerHTML="<b></b><span></span><br><small></small>";d.children[0].textContent=f[0]+" "+[...f[1]].map(k=>N[k]).join(" ");d.children[1].textContent=L[f[2]];d.children[3].textContent=f[3];b.append(d)});
+$("#cnt").textContent=r.length?"ພົບ "+r.length+" ລາຍການ":"ບໍ່ພົບໃນລາຍການນີ້ ບໍ່ໄດ້ໝາຍຄວາມວ່າປອດໄພ. ກະລຸນາຖາມສັດຕະວະແພດ.";}
+$("#q").oninput=draw;$$(".chip").forEach(c=>c.onclick=()=>{sp=c.dataset.s;$$(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));draw()});draw();
+/* quiz */
+const Q=[
+["ແມວເບັ່ງຍ່ຽວແຕ່ຍ່ຽວບໍ່ອອກ ຄວນເຮັດແນວໃດ?",["ລໍຖ້າເບິ່ງອາການ 1–2 ມື້","ພາໄປຫາສັດຕະວະແພດທັນທີ","ໃຫ້ຢາແກ້ປວດຂອງຄົນ"],1,"ເປັນສັນຍານອັນຕະລາຍ ຕ້ອງພົບສັດຕະວະແພດທັນທີ."],
+["ຢາພາຣາເຊຕາມອນ (acetaminophen) ອັນຕະລາຍຮຸນແຮງໂດຍສະເພາະຕໍ່ສັດຊະນິດໃດ?",["ບໍ່ອັນຕະລາຍຕໍ່ສັດໃດ","ປອດໄພຖ້າແບ່ງເຄິ່ງເມັດ","ແມວ"],2,"ອາດເຮັດໃຫ້ແມວເສຍຊີວິດໄດ້."],
+["ສົງໄສວ່າແມວກິນດອກລິລລີ່ ຄວນເຮັດແນວໃດ?",["ຕິດຕໍ່ສັດຕະວະແພດທັນທີ ບໍ່ລໍຖ້າອາການ","ລໍຖ້າເບິ່ງວ່າມີອາການບໍ","ໃຫ້ກິນນ້ຳຫຼາຍໆ ແລ້ວເບິ່ງຕໍ່"],0,"ລິລລີ່ບາງກຸ່ມອາດເຮັດໃຫ້ແມວໄຕວາຍຮຸນແຮງ."],
+["ອະໂວກາໂດເປັນອັນຕະລາຍຮຸນແຮງໂດຍສະເພາະຕໍ່ສັດຊະນິດໃດ?",["ແມວເທົ່ານັ້ນ","ນົກ ແລະ ກະຕ່າຍ","ບໍ່ເປັນອັນຕະລາຍຕໍ່ສັດໃດ"],1,"ສຳລັບໝາ ແລະ ແມວພິດເລັກນ້ອຍ ແຕ່ນົກ ແລະ ກະຕ່າຍອາດເສຍຊີວິດ."],
+["ສົງໄສວ່າສັດກິນຊັອກໂກແລັດ ສິ່ງທີ່ຄວນເຮັດຄືຫຍັງ?",["ໃຫ້ກິນນົມແກ້ພິດ","ບັນທຶກຊະນິດ ແລະ ປະລິມານ ແລ້ວຕິດຕໍ່ສັດຕະວະແພດ","ລໍຖ້າຈົນມີອາການ"],1,"ນົມອາດເຮັດໃຫ້ຖອກທ້ອງ ແລະ ຂໍ້ມູນຊະນິດ/ປະລິມານຊ່ວຍສັດຕະວະແພດຕັດສິນໃຈ."]];
+let i=0,sc=0,done=false;
+function show(){done=false;const q=Q[i];$("#pg").style.width=i/Q.length*100+"%";$("#qt").textContent=(i+1)+"/"+Q.length+" · "+q[0];$("#fb").textContent="";$("#nx").hidden=true;
+const o=$("#qo");o.textContent="";q[1].forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(k,b);o.append(b)})}
+function pick(k,b){if(done)return;done=true;const q=Q[i],bs=$$(".opt");bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add("ok");
+if(k===q[2]){sc++;$("#fb").textContent="✅ ຖືກຕ້ອງ! "+q[3]}else{b.classList.add("no");$("#fb").textContent="❌ ຍັງບໍ່ຖືກ. "+q[3]}
+$("#nx").hidden=false;$("#nx").textContent=i===Q.length-1?"ເບິ່ງຜົນ 🏁":"ຕໍ່ໄປ ➜"}
+function rain(){if(reduce)return;for(let n=0;n<18;n++){const e=document.createElement("span");e.className="fall";e.textContent=["🐾","🐶","🐱","⭐"][n%4];e.style.left=Math.random()*95+"vw";e.style.animationDelay=Math.random()*.8+"s";document.body.append(e);setTimeout(()=>e.remove(),3200)}}
+$("#nx").onclick=()=>{if(++i<Q.length)return show();$("#pg").style.width="100%";$("#qt").textContent="ໄດ້ "+sc+" / "+Q.length+" ຄະແນນ";$("#qo").textContent="";
+$("#fb").textContent=sc===Q.length?"🎉 ເກັ່ງຫຼາຍ! ເຕັມຄະແນນ":sc>=3?"👍 ດີແລ້ວ ລອງທົບທວນໜ້າດ້ານເທິງອີກຄັ້ງ":"📖 ລອງອ່ານຂໍ້ມູນດ້ານເທິງແລ້ວຫຼິ້ນໃໝ່";
+if(sc>=3)rain();const b=$("#nx");b.textContent="ຫຼິ້ນໃໝ່ 🔄";b.onclick=()=>{i=0;sc=0;b.onclick=null;location.hash="#game";restart()}};
+function restart(){$("#nx").onclick=nextFn;show()}
+const nextFn=$("#nx").onclick;show();
+</script>
+</body>
+</html>
