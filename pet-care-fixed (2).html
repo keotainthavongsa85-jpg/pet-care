@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Care — ຂໍ້ມູນສຸຂະພາບ ແລະ ແຫຼ່ງອ້າງອີງ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f2;--card:#fff;--ink:#253329;--muted:#526256;--green:#236d39;--line:#d6e3d7;--warning:#a52323}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Lao',system-ui,sans-serif;line-height:1.9}header,footer{background:#25472f;color:white;padding:28px 20px;text-align:center}h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0}header p{margin:8px 0}nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:14px;background:var(--card);border-bottom:1px solid var(--line)}a{color:var(--green);text-underline-offset:4px}a:focus-visible{outline:3px solid #d99500;outline-offset:4px}main{max-width:920px;margin:auto;padding:16px}section{background:var(--card);padding:24px;margin:20px 0;border-radius:14px;border:1px solid var(--line);scroll-margin-top:20px}h2{color:var(--green);font-size:1.35rem;margin-top:0}h3{font-size:1.1rem}li{margin:10px 0}.note{color:var(--muted)}.warning{border-inline-start:6px solid var(--warning)}.warning h2{color:var(--warning)}.refs li{overflow-wrap:anywhere}footer p{margin:6px} @media(prefers-color-scheme:dark){:root{--bg:#151d17;--card:#202b23;--ink:#edf5ef;--muted:#bacabc;--green:#9cdda9;--line:#405044;--warning:#ffabab}}@media print{nav{display:none}body{background:white;color:black}section{break-inside:avoid}a{color:black}header,footer{background:white;color:black}}
+
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#d99500,var(--green));z-index:50}
+nav{position:sticky;top:0;z-index:40}a{transition:color .2s}nav a{padding:2px 10px;border-radius:99px}nav a.on{background:var(--green);color:var(--card)}
+section{scroll-margin-top:70px}.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
+.hero-pets{display:inline-block;font-size:2.4rem;animation:bob 2s ease-in-out infinite}.hero-pets:nth-child(2){animation-delay:.4s}@keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip,.btn{font:inherit;border:1px solid var(--green);background:var(--card);color:var(--green);border-radius:99px;padding:4px 16px;cursor:pointer}.chip[aria-pressed=true],.btn{background:var(--green);color:var(--card);font-weight:600}.btn:hover{filter:brightness(1.1)}
+#q{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}#q:focus{border-color:var(--green);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}.fc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.7;animation:pop .3s}.fc b{display:block}.fc.high{border-inline-start:6px solid var(--warning)}.fc.mid{border-inline-start:6px solid #d99500}.fc small{color:var(--muted)}@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:8px 0;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .15s}.opt:hover:not(:disabled){transform:translateX(6px);border-color:var(--green)}.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 22%,transparent)}.opt.no{border-color:var(--warning);animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.meter{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}#fb{min-height:2em;font-weight:600}
+#top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:var(--card);font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}#top.show{opacity:1;pointer-events:auto}
+.fall{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;z-index:60;animation:fall 2.2s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media print{#bar,#top{display:none}.js .rv{opacity:1;transform:none}nav{position:static}}
+
+/* Pet shop + pet care services */
+.biz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.biz-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.biz-card h3{margin:0 0 8px;color:var(--green)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.contact-actions a,.action-link{display:inline-block;padding:8px 15px;border-radius:999px;background:var(--green);color:white;text-decoration:none;font-weight:600}
+.contact-actions a.secondary{background:var(--card);color:var(--green);border:1px solid var(--green)}
+.biz-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+.biz-table th,.biz-table td{padding:10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.biz-table th{background:var(--bg);color:var(--green)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.form-grid label{display:block;font-weight:600}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;font:inherit;padding:9px 11px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.form-grid textarea{min-height:90px}
+.small-note{font-size:.9rem;color:var(--muted)}
+@media(max-width:600px){.biz-table{font-size:.82rem}.biz-table th,.biz-table td{padding:7px}}
+
+/* fixes */
+[hidden]{display:none!important}
+.contact-actions a,.action-link{color:var(--card)}
+.contact-actions a.secondary{color:var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.fc small{white-space:pre-line}
+nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav a{white-space:nowrap;flex:0 0 auto}
+nav a:first-of-type{margin-inline-start:auto}nav a:last-of-type{margin-inline-end:auto}
+section{scroll-margin-top:84px}
+#emergency-contact{font-size:1.1rem}
+
+/* ===== Drawer + context menu ===== */
+.menu-btn{position:sticky;left:8px;z-index:2;flex:0 0 auto;font:inherit;font-weight:600;border:1px solid var(--green);background:var(--card);color:var(--green);border-radius:99px;padding:2px 14px;cursor:pointer}
+.menu-btn:hover{background:var(--green);color:var(--card)}
+.menu-btn:focus-visible,.dr-x:focus-visible,#cm button:focus-visible,.dr-foot .chip:focus-visible{outline:3px solid #d99500;outline-offset:3px}
+body.lock{overflow:hidden}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;z-index:70}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .25s}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-inline-end:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.25);z-index:80;transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s ease}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#25472f;color:#fff}
+.dr-head strong{font-size:1.1rem}
+.dr-x{font:inherit;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.dr-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 16px}
+.dr-body h3{font-size:.85rem;font-weight:600;color:var(--muted);margin:14px 12px 4px}
+.dr-body a{display:flex;align-items:center;gap:10px;margin:2px 0;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
+.dr-body a:hover{background:color-mix(in srgb,var(--green) 14%,transparent)}
+.dr-body a.urgent{color:var(--warning);font-weight:600}
+.dr-body a[aria-current=true]{background:var(--green);color:var(--card);font-weight:600}
+.dr-body a.urgent[aria-current=true]{background:var(--warning)}
+.dr-foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.dr-foot .action-link{padding:5px 14px}
+#cm{position:fixed;z-index:90;min-width:220px;max-width:min(300px,92vw);max-height:calc(100vh - 16px);overflow-y:auto;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);transform-origin:top left;animation:pop .12s}
+#cm .cm-t{padding:4px 10px;font-size:.8rem;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cm hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+#cm button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;line-height:1.6;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+#cm button:hover,#cm button:focus-visible{background:color-mix(in srgb,var(--green) 16%,transparent)}
+#cm button.danger{color:var(--warning)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);padding:8px 18px;border-radius:99px;background:#25472f;color:#fff;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:95}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{.menu-btn,.scrim,.drawer,#cm,#toast{display:none!important}}
+</style>
+</head>
+<body><div id="bar"></div>
+<header><h1><span class="hero-pets">🐶</span> Pet Care <span class="hero-pets">🐱</span></h1><p>ຄູ່ມືສຸຂະພາບ ແລະ ຄວາມປອດໄພສຳລັບໝາ ແລະ ແມວ</p></header>
+<nav aria-label="ເມນູຫຼັກ"><button type="button" class="menu-btn" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">☰ ເມນູ</button><a href="#shop">ຮ້ານອາຫານສັດ</a><a href="#care-service">ບໍລິການດູແລ</a><a href="#vaccines">ວັກຊີນ</a><a href="#food">ອາຫານ</a><a href="#emergency">ເຫດສຸກເສີນ</a><a href="#checker">ກວດອາຫານ</a><a href="#home">ອັນຕະລາຍໃນເຮືອນ</a><a href="#medicine">ການໃຊ້ຢາ</a><a href="#game">ເກມ</a><a href="#references">ແຫຼ່ງອ້າງອີງ</a></nav>
+
+<main>
+<section id="shop">
+<h2>🛍️ ຮ້ານຂາຍອາຫານ ແລະ ອຸປະກອນສັດລ້ຽງ</h2>
+<p>ເລືອກອາຫານ ແລະ ສິນຄ້າໃຫ້ເໝາະກັບຊະນິດສັດ, ອາຍຸ, ນ້ຳໜັກ ແລະ ສຸຂະພາບ. ສາມາດສອບຖາມກ່ອນຊື້ໄດ້.</p>
+<div class="biz-grid">
+ <article class="biz-card"><h3>🐶 ອາຫານສຳລັບໝາ</h3><p>ອາຫານເມັດ, ອາຫານປຽກ, ອາຫານລູກໝາ ແລະ ອາຫານສຳລັບໝາໂຕໃຫຍ່.</p></article>
+ <article class="biz-card"><h3>🐱 ອາຫານສຳລັບແມວ</h3><p>ອາຫານເມັດ, ອາຫານປຽກ, ອາຫານລູກແມວ ແລະ ອາຫານຕາມຊ່ວງອາຍຸ.</p></article>
+ <article class="biz-card"><h3>🦴 ຂອງກິນຫຼິ້ນ ແລະ ຂອງລາງວັນ</h3><p>ຂະໜົມສຳລັບສັດ, ຂອງຫຼິ້ນ ແລະ ອຸປະກອນຝຶກພຶດຕິກຳ.</p></article>
+ <article class="biz-card"><h3>🧴 ອຸປະກອນດູແລ</h3><p>ຊາມອາຫານ, ສາຍຈູງ, ກະບະຊາຍແມວ, ແປງຂົນ ແລະ ອຸປະກອນອະນາໄມ.</p></article>
+</div>
+<h3>ຂໍ້ມູນທີ່ຄວນກວດກ່ອນຊື້ອາຫານ</h3>
+<ul>
+<li>ເບິ່ງວ່າອາຫານຜະລິດສຳລັບໝາ ຫຼື ແມວ ແລະ ເໝາະກັບອາຍຸຂອງສັດບໍ່.</li>
+<li>ອ່ານສ່ວນປະກອບ, ວັນໝົດອາຍຸ, ວິທີເກັບຮັກສາ ແລະ ຄຳແນະນຳປະລິມານການໃຫ້ອາຫານ.</li>
+<li>ຖ້າສັດມີໂລກປະຈຳຕົວ, ແພ້ອາຫານ ຫຼື ຕ້ອງກິນອາຫານສະເພາະ ຄວນຖາມສັດຕະວະແພດກ່ອນ.</li>
+</ul>
+<div class="biz-card" data-contact-card>
+<h3>📍 ທີ່ຕັ້ງຮ້ານ ແລະ ເວລາເປີດຮ້ານ</h3>
+<p><strong>ທີ່ຢູ່:</strong> <span data-business-address></span></p>
+<p><strong>ເວລາເປີດ:</strong> <span data-business-hours></span></p>
+<div class="contact-actions">
+<a data-map-link href="#shop" class="secondary">ເບິ່ງແຜນທີ່</a>
+<a data-chat-link href="#shop">ແຊັດສອບຖາມ</a>
+<a data-phone-link href="#shop" class="secondary">ໂທຫາຮ້ານ</a>
+<a data-email-link href="#shop" class="secondary">ອີເມວ</a>
+<a data-social-link href="#shop" class="secondary">ໜ້າຮ້ານ / ແອັບ</a>
+</div>
+</div>
+</section>
+
+<section id="care-service">
+<h2>🐾 ບໍລິການພາໝາ-ແມວຍ່າງຫຼິ້ນ ແລະ ຝາກດູແລ</h2>
+<p>ບໍລິການຊ່ວຍດູແລສັດລ້ຽງ ເມື່ອເຈົ້າຂອງບໍ່ຢູ່ເຮືອນ ຫຼື ບໍ່ມີເວລາ. ກິດຈະກຳຈະປັບຕາມອາຍຸ, ສຸຂະພາບ ແລະ ນິໄສຂອງສັດແຕ່ລະໂຕ.</p>
+<div class="biz-grid">
+ <article class="biz-card"><h3>🚶 ພາໝາຍ່າງຫຼິ້ນ</h3><p>ພາໝາຍ່າງຫຼິ້ນໃນບ່ອນປອດໄພ, ມີສາຍຈູງ ແລະ ມີຄົນດູແລຕະຫຼອດ.</p></article>
+ <article class="biz-card"><h3>🎾 ຫຼິ້ນ ແລະ ອອກກຳລັງກາຍ</h3><p>ຫຼິ້ນກັບຂອງຫຼິ້ນ, ຝຶກຄຳສັ່ງງ່າຍໆ ແລະ ພັກຜ່ອນຕາມຄວາມເໝາະສົມ.</p></article>
+ <article class="biz-card"><h3>🏡 ຝາກດູແລລະຫວ່າງເຈົ້າຂອງບໍ່ຢູ່</h3><p>ຊ່ວຍໃຫ້ອາຫານ, ປ່ຽນນ້ຳດື່ມ, ຮັກສາຄວາມສະອາດ ແລະ ແຈ້ງຂ່າວໃຫ້ເຈົ້າຂອງ.</p></article>
+ <article class="biz-card"><h3>🐱 ດູແລແມວ</h3><p>ຈັດບ່ອນພັກທີ່ສະຫງົບ, ໃຫ້ອາຫານຕາມຄຳແນະນຳ ແລະ ເຮັດຄວາມສະອາດກະບະຊາຍ.</p></article>
+</div>
+<div class="biz-card" id="photo-report">
+<h3>📸 ລາຍງານດ້ວຍຮູບຖ່າຍທຸກຄັ້ງ</h3>
+<p>ເມື່ອຈົບງານແຕ່ລະຄັ້ງ ພະນັກງານຈະຖ່າຍຮູບສັດລ້ຽງ, ອາຫານ-ນ້ຳດື່ມ ແລະ ຄວາມສະອາດ ແລ້ວສົ່ງໃຫ້ເຈົ້າຂອງຜ່ານ LINE ເພື່ອໃຫ້ກວດສອບໄດ້ທຸກຄັ້ງ.</p>
+<div class="contact-actions"><a data-chat-link href="#photo-report">ແຊັດ LINE ກັບຮ້ານ</a></div>
+</div>
+<h3>🕒 ຕາຕະລາງກິດຈະກຳປະຈຳວັນ (ຕົວຢ່າງ)</h3>
+<table class="biz-table">
+<thead><tr><th>ເວລາ</th><th>ກິດຈະກຳ</th><th>ລາຍລະອຽດ</th></tr></thead>
+<tbody>
+<tr><td>07:00–08:00</td><td>ອາຫານເຊົ້າ</td><td>ໃຫ້ອາຫານ ແລະ ປ່ຽນນ້ຳດື່ມ</td></tr>
+<tr><td>08:00–09:00</td><td>ຍ່າງຫຼິ້ນ / ຂັບຖ່າຍ</td><td>ເນັ້ນຄວາມປອດໄພ ແລະ ບໍ່ຝືນສັດ</td></tr>
+<tr><td>09:00–11:00</td><td>ຫຼິ້ນ ແລະ ຝຶກງ່າຍໆ</td><td>ໃຊ້ຂອງຫຼິ້ນ ແລະ ຝຶກຄຳສັ່ງພື້ນຖານ</td></tr>
+<tr><td>11:00–13:00</td><td>ພັກຜ່ອນ</td><td>ຈັດບ່ອນຮົ່ມ, ສະຫງົບ ແລະ ມີນ້ຳສະອາດ</td></tr>
+<tr><td>13:00–15:00</td><td>ກວດເບິ່ງ ແລະ ດູແລ</td><td>ກວດຄວາມສະອາດ ແລະ ສັງເກດພຶດຕິກຳ</td></tr>
+<tr><td>15:00–17:00</td><td>ກິດຈະກຳຮອບບ່າຍ</td><td>ຍ່າງຫຼິ້ນ ຫຼື ຫຼິ້ນເບົາໆຕາມສະພາບອາກາດ</td></tr>
+<tr><td>17:00–18:00</td><td>ອາຫານແລງ</td><td>ໃຫ້ອາຫານຕາມຕາຕະລາງຂອງເຈົ້າຂອງ</td></tr>
+<tr><td>18:00–20:00</td><td>ພັກຜ່ອນ ແລະ ສົ່ງຂ່າວ</td><td>ແຈ້ງລາຍງານການດູແລ ແລະ ສົ່ງຮູບຖ່າຍໃຫ້ເຈົ້າຂອງຜ່ານ LINE</td></tr>
+</tbody>
+</table>
+<p class="small-note">ໝາຍເຫດ: ເວລາເປັນພຽງຕົວຢ່າງ. ຕ້ອງປັບຕາມອາຍຸ, ສຸຂະພາບ, ອາກາດ ແລະ ຄຳແນະນຳຂອງສັດຕະວະແພດ.</p>
+<h3>📩 ສອບຖາມ / ຈອງບໍລິການ</h3>
+<form id="booking-form">
+<div class="form-grid">
+<label>ຊື່ຜູ້ຕິດຕໍ່<input name="owner" required placeholder="ຊື່ຂອງທ່ານ"></label>
+<label>ເບີໂທ<input name="phone" required type="tel" placeholder="ເບີໂທທີ່ຕິດຕໍ່ໄດ້"></label>
+<label>ຊື່ສັດລ້ຽງ<input name="pet" required placeholder="ຊື່ໝາ ຫຼື ແມວ"></label>
+<label>ປະເພດສັດ<select name="species"><option>ໝາ</option><option>ແມວ</option><option>ອື່ນໆ</option></select></label>
+<label>ບໍລິການ<select name="service"><option>ພາຍ່າງຫຼິ້ນ</option><option>ຝາກດູແລລາຍຊົ່ວໂມງ</option><option>ຝາກດູແລລາຍວັນ</option><option>ເຂົ້າໄປດູແລທີ່ເຮືອນ</option></select></label>
+<label>ວັນທີຕ້ອງການ<input name="date" type="date" required></label>
+<label>ເວລາ<input name="time" type="time"></label>
+<label>ໄລຍະເວລາ<input name="duration" placeholder="ເຊັ່ນ 2 ຊົ່ວໂມງ / 2 ມື້"></label>
+</div>
+<label style="display:block;margin-top:12px;font-weight:600">ຂໍ້ມູນເພີ່ມເຕີມ<textarea name="notes" placeholder="ອາຍຸ, ນິໄສ, ອາຫານ, ຢາທີ່ໃຊ້ ຫຼື ຄວາມຕ້ອງການພິເສດ"></textarea></label>
+<p><button class="btn" type="submit">ສົ່ງຄຳຂໍຈອງຜ່ານອີເມວ</button></p>
+<p class="small-note">ປຸ່ມນີ້ຈະເປີດແອັບອີເມວໃນອຸປະກອນຂອງທ່ານ. ການຈອງຈະສຳເລັດເມື່ອຮ້ານຕອບຢືນຢັນ.</p>
+</form>
+<div class="biz-card" data-contact-card>
+<h3>📞 ຕິດຕໍ່ບໍລິການດູແລສັດ</h3>
+<p><strong>ທີ່ຢູ່:</strong> <span data-business-address></span></p>
+<div class="contact-actions">
+<a data-chat-link href="#care-service">ແຊັດສອບຖາມ</a>
+<a data-phone-link href="#care-service" class="secondary">ໂທຫາ</a>
+<a data-email-link href="#care-service" class="secondary">ອີເມວ</a>
+<a data-social-link href="#care-service" class="secondary">ໜ້າຮ້ານ / ແອັບ</a>
+</div>
+</div>
+</section>
+<section id="notice"><h2>ຂໍ້ຄວນຮູ້ກ່ອນໃຊ້ຂໍ້ມູນ</h2><p>ຂໍ້ມູນໃນໜ້ານີ້ເປັນຄວາມຮູ້ທົ່ວໄປ ບໍ່ແທນການກວດວິນິດໄສ ຫຼື ການຮັກສາຈາກສັດຕະວະແພດ. ການດູແລຄວນປັບຕາມອາຍຸ ສຸຂະພາບ ແລະ ຄວາມສ່ຽງຂອງສັດແຕ່ລະໂຕ.</p></section>
+<section id="vaccines"><h2>💉 ວັກຊີນ</h2><p>ສັດຕະວະແພດຈະກຳນົດວັກຊີນ ແລະ ເຂັມກະຕຸ້ນຕາມອາຍຸ ຄວາມສ່ຽງ ຊະນິດວັກຊີນ ແລະ ຂໍ້ກຳນົດໃນທ້ອງຖິ່ນ. ບໍ່ຄວນເຂົ້າໃຈວ່າວັກຊີນທຸກຊະນິດຕ້ອງສັກທຸກປີ ເພາະບາງຊະນິດມີໄລຍະກະຕຸ້ນດົນກວ່າໜຶ່ງປີ. <a href="#ref1">[1]</a></p><p>ລູກໝາ ແລະ ລູກແມວມັກເລີ່ມຊຸດວັກຊີນໃນຊ່ວງອາຍຸ 6–8 ອາທິດ. ຄວນນຳປະຫວັດວັກຊີນໄປໃຫ້ສັດຕະວະແພດກວດ ແລະ ກຳນົດນັດຄັ້ງຕໍ່ໄປ. <a href="#ref1">[1]</a></p></section>
+<section id="food"><h2>🍽️ ອາຫານ ແລະ ສານພິດ</h2><h3>ອາຫານປຽກສຳລັບແມວ</h3><p>ອາຫານປຽກຊ່ວຍເພີ່ມນ້ຳທີ່ແມວໄດ້ຮັບຈາກອາຫານ. ບໍ່ຄວນອ້າງວ່າອາຫານປຽກທຸກຊະນິດປ້ອງກັນ ຫຼື ຮັກສາໂລກໄຕໄດ້. ຖ້າແມວມີໂລກໄຕ ຄວນປຶກສາສັດຕະວະແພດເລື່ອງອາຫານທີ່ເໝາະສົມ. <a href="#ref3">[3]</a></p><h3>ອັນຕະລາຍບໍ່ໄດ້ມີກົນໄກດຽວກັນ</h3><ul><li><strong>ຫົວຜັກບົ່ວ ແລະ ຜັກທຽມ</strong> ສາມາດທຳລາຍເມັດເລືອດແດງ ແມວໄວຕໍ່ສານນີ້ຫຼາຍກວ່າ ແຕ່ໝາກໍມີຄວາມສ່ຽງຕາມປະລິມານທີ່ກິນ. <a href="#ref2">[2]</a></li><li><strong>ໝາກອະງຸ່ນ ແລະ ລູກເກດ</strong> ມີຫຼັກຖານວ່າອາດເຮັດໃຫ້ໝາໄຕວາຍ. ບໍ່ຄວນສະຫຼຸບວ່າຜົນໃນແມວເປັນກົນໄກດຽວກັນ ຫຼື ເຂົ້າໃຈວ່າປອດໄພສຳລັບແມວ. <a href="#ref2">[2]</a></li><li><strong>ດອກລິລລີ່ບາງກຸ່ມ</strong> ອາດເຮັດໃຫ້ແມວໄຕວາຍຮຸນແຮງ. <a href="#ref6">[6]</a></li></ul><h3>ອາຫານ ແລະ ເຄື່ອງດື່ມອື່ນທີ່ຄວນລະວັງ</h3><ul>
+<li><strong>ຊັອກໂກແລັດ, ກາເຟ ແລະ ຄາເຟອີນ</strong> ມີສານກຸ່ມ methylxanthine ທີ່ອາດເຮັດໃຫ້ຮາກ ຖອກທ້ອງ ຫອບ ຫົວໃຈເຕັ້ນຜິດປົກກະຕິ ສັ່ນ ຊັກ ຫຼື ເສຍຊີວິດ. ຊັອກໂກແລັດດຳ ແລະ ຜົງໂກໂກ້ມີຄວາມສ່ຽງສູງກວ່າຊັອກໂກແລັດຂາວ. <a href="#ref2">[2]</a></li>
+<li><strong>Xylitol</strong> (ສານໃຫ້ຄວາມຫວານໃນ chewing gum, ລູກອມ, ຂະໜົມ ແລະ ຢາຖູແຂ້ວບາງຜະລິດຕະພັນ) ອາດເຮັດໃຫ້ນ້ຳຕານໃນເລືອດຕ່ຳ ແລະ ຕັບເສຍຫາຍໃນໝາ. ອາການເບື້ອງຕົ້ນຄື ຮາກ ອ່ອນເພຍ ແລະ ເດີນຊ້ຽງ ແລະ ອາດຕໍ່ເນື່ອງເປັນອາການຊັກ. <a href="#ref2">[2]</a> <a href="#ref6">[6]</a></li>
+<li><strong>ເຫຼົ້າ ແລະ ແປ້ງຂະໜົມປັງດິບ</strong> ເຫຼົ້າດູດຊຶມໄວ ແລະ ອາດເຮັດໃຫ້ຫາຍໃຈລຳບາກ ສັ່ນ ຫຼື ໝົດສະຕິ. ແປ້ງປັງດິບອາດຟູໃນກະເພາະ ເຮັດໃຫ້ທ້ອງອືດ ແລະ ອາດບິດ ເຊິ່ງເປັນເຫດສຸກເສີນ. <a href="#ref2">[2]</a></li>
+<li><strong>ໝາກມາກາເດເມຍ</strong> ອາດເຮັດໃຫ້ໝາອ່ອນເພຍ ເດີນຊ້ຽງ ຮາກ ສັ່ນ ແລະ ໂຕຮ້ອນຜິດປົກກະຕິ. ຖ້າກິນຖົ່ວອື່ນໆທີ່ມີໄຂມັນສູງ ອາດເຮັດໃຫ້ຮາກ ຖອກທ້ອງ ແລະ ຕັບອ່ອນອັກເສບໃນສັດບາງໂຕ. <a href="#ref2">[2]</a></li>
+<li><strong>ເນື້ອ ແລະ ໄຂ່ດິບ ຫຼື ສຸກບໍ່ທົ່ວ</strong> ອາດມີເຊື້ອ Salmonella ແລະ E. coli ທີ່ເປັນອັນຕະລາຍທັງຕໍ່ສັດ ແລະ ຄົນ. <a href="#ref2">[2]</a></li>
+<li><strong>ກະດູກ</strong> ອາດເຮັດໃຫ້ເກີດບາດແຜ ຫຼື ລຳໄສ້ອຸດຕັນ ເຊິ່ງບາງກໍລະນີຕ້ອງຜ່າຕັດ. ເມັດອະໂວກາໂດ ແລະ ແກນສາລີກໍອາດຕິດໃນລຳຄໍ ຫຼື ລຳໄສ້ໄດ້. <a href="#ref2">[2]</a> <a href="#ref6">[6]</a></li>
+<li><strong>ນົມ ແລະ ຜະລິດຕະພັນນົມ</strong> ສັດລ້ຽງມີເອັນໄຊມ໌ lactase ໜ້ອຍ ຈຶ່ງອາດຖອກທ້ອງ ຫຼື ທ້ອງເສຍ. <strong>ເກືອ ຫຼື ອາຫານເຄັມຫຼາຍ</strong> ອາດເຮັດໃຫ້ຫິວນ້ຳ ຍ່ຽວຫຼາຍ ແລະ ໃນກໍລະນີຮຸນແຮງອາດຮາກ ສັ່ນ ຫຼື ຊັກ. <a href="#ref2">[2]</a></li>
+<li><strong>ໝາກສົ້ມ (citrus)</strong> ການກິນເນື້ອໝາກໄມ້ໜ້ອຍໜຶ່ງມັກເຮັດໃຫ້ທ້ອງຕຶງເລັກນ້ອຍ ແຕ່ເປືອກ ໃບ ແລະ ເມັດມີນ້ຳມັນທີ່ອາດລະຄາຍເຄືອງຖ້າກິນຫຼາຍ. <a href="#ref2">[2]</a></li>
+<li><strong>ອະໂວກາໂດ</strong> ເປັນອັນຕະລາຍຮຸນແຮງໂດຍສະເພາະຕໍ່ນົກ ແລະ ກະຕ່າຍ (ອາດເຮັດໃຫ້ຫົວໃຈເສຍຫາຍ ແລະ ເສຍຊີວິດ). ສຳລັບໝາ ແລະ ແມວ ເປັນພິດເລັກນ້ອຍ. <a href="#ref2">[2]</a> <a href="#ref6">[6]</a></li>
+<li><strong>ເມັດຂອງໝາກໄມ້ກຸ່ມ Prunus</strong> (ເຊັ່ນ ເຊີຣີ ພີດ ພລຳ) ມີສານ cyanide ແຕ່ພິດຈາກ cyanide ພົບໄດ້ຍາກ ເວັ້ນແຕ່ສັດກິນເມັດຫຼາຍ ແລະ ເຄີ້ວຈົນແຕກ. ຄວາມສ່ຽງທີ່ໃຫຍ່ກວ່າຄືເມັດອຸດຕັນລຳໄສ້. <a href="#ref6">[6]</a></li></ul>
+<p class="note">ຄວາມຮຸນແຮງຂຶ້ນກັບຊະນິດສັດ ປະລິມານທີ່ກິນ ແລະ ນ້ຳໜັກຕົວ. ຖ້າສົງໄສວ່າສັດກິນ ໃຫ້ບັນທຶກຊະນິດ ແລະ ປະລິມານທີ່ກິນ ແລ້ວຕິດຕໍ່ສັດຕະວະແພດ.</p></section>
+<section id="checker"><h2>🔍 ກວດອາຫານ: ສັດຂອງເຮົາກິນໄດ້ບໍ?</h2><p class="note">ພິມຊື່ ຫຼື ເລືອກຊະນິດສັດ ເພື່ອກັ່ນຕອງລາຍການ. ຂໍ້ມູນຈາກ ASPCA ແລະ FDA ບໍ່ແທນຄຳແນະນຳຂອງສັດຕະວະແພດ.</p>
+<input id="q" type="search" placeholder="ຄົ້ນຫາ ເຊັ່ນ ຊັອກໂກແລັດ, ນົມ, ອະງຸ່ນ..." aria-label="ຄົ້ນຫາອາຫານ">
+<div class="chips" role="group" aria-label="ຊະນິດສັດ"><button class="chip" data-s="all" aria-pressed="true">ທັງໝົດ</button><button class="chip" data-s="d" aria-pressed="false">🐶 ໝາ</button><button class="chip" data-s="c" aria-pressed="false">🐱 ແມວ</button></div>
+<div class="grid" id="res" aria-live="polite"></div><p class="note" id="cnt"></p></section>
+<section id="emergency" class="warning"><h2>🚑 ເຫດສຸກເສີນສຳລັບໝາ ແລະ ແມວ</h2><ul><li><strong>ແມວເບັ່ງຍ່ຽວແຕ່ຍ່ຽວບໍ່ອອກ</strong> ຕ້ອງພາໄປຫາສັດຕະວະແພດທັນທີ. <a href="#ref4">[4]</a></li><li><strong>ສົງໄສວ່າແມວກິນດອກລິລລີ່ ເກສອນ ຫຼື ນ້ຳໃນແຈກັນ</strong> ໃຫ້ຕິດຕໍ່ສັດຕະວະແພດທັນທີ ຢ່າລໍຖ້າໃຫ້ມີອາການ. <a href="#ref6">[6]</a></li><li><strong>ສົງໄສວ່າກິນຢາ ຫຼື ສານພິດ</strong> ໃຫ້ຕິດຕໍ່ສັດຕະວະແພດ ແລະ ນຳບັນຈຸພັນ ຫຼື ຮູບຖ່າຍຂອງສິ່ງນັ້ນໄປນຳ. <a href="#ref6">[6]</a></li><li><strong>ສົງໄສວ່າກິນຊັອກໂກແລັດ, xylitol, ເຫຼົ້າ ຫຼື ແປ້ງປັງດິບ</strong> ໃຫ້ບັນທຶກຊະນິດ ແລະ ປະລິມານທີ່ກິນ ແລ້ວຕິດຕໍ່ສັດຕະວະແພດທັນທີ. <a href="#ref2">[2]</a></li><li><strong>ຖົງຂະໜົມເຄືອບເງົາ (mylar)</strong> ອາດຫໍ່ຈົມູກ ແລະ ປາກຂອງໝາ ເຮັດໃຫ້ຫາຍໃຈບໍ່ອອກ ໃຫ້ເອົາຖົງອອກທັນທີ ແລະ ພາໄປຫາສັດຕະວະແພດຖ້າມີອາການຜິດປົກກະຕິ. <a href="#ref6">[6]</a></li></ul><p id="emergency-contact" hidden></p><p class="note">ຄວນບັນທຶກເບີໂທ ແລະ ທີ່ຢູ່ຄລີນິກສັດສຸກເສີນໃນພື້ນທີ່ໄວ້ລ່ວງໜ້າ.</p></section>
+<section id="home"><h2>🏠 ອັນຕະລາຍໃນເຮືອນ ແລະ ສວນ</h2><p>ສັດລ້ຽງ ໂດຍສະເພາະໝາ ມັກກິນສິ່ງທີ່ບໍ່ແມ່ນອາຫານ. ການ “ເຮັດເຮືອນໃຫ້ປອດໄພສຳລັບສັດ” ຄືກັບການປ້ອງກັນເຮືອນສຳລັບເດັກນ້ອຍ. <a href="#ref6">[6]</a></p>
+<h3>ສິ່ງຂອງທີ່ບໍ່ແມ່ນອາຫານ</h3><ul><li>ນ້ຳຢາກັນເຢັນຫ້ອງເຄື່ອງ (antifreeze), ຢາຂ້າແມງໄມ້ ແລະ ຢາຂ້າຫຍ້າ, ປຸ໋ຍສວນ, ຢາເບື່ອໜູ</li><li>ນ້ຳຢາທຳຄວາມສະອາດໃນຄົວເຮືອນ (ເຊັ່ນ ນ້ຳຢາຟອກຂາວ), ສານເຄມີສະລອຍນ້ຳ, ສີ ແລະ ນ້ຳຢາລະລາຍ, ລູກເໝັນກັນແມງ (mothball)</li><li>ແຜ່ນປັບຜ້ານຸ່ມ ແລະ ເປືອກໂກໂກ້ຄຸມດິນ (cocoa mulch)</li><li>ຢາສູບ ລວມທັງບຸຫຼີ່ໄຟຟ້າ ແລະ ນ້ຳຢາຂອງມັນ</li></ul>
+<p>ຢາກຳຈັດເຫັບ-ໝັດສຳລັບໝາ ອາດເປັນອັນຕະລາຍຮຸນແຮງຕໍ່ແມວ ຫຼື ສັດຊະນິດອື່ນ ຈຶ່ງຄວນໃຊ້ສະເພາະຜະລິດຕະພັນທີ່ເໝາະກັບຊະນິດສັດ. <a href="#ref6">[6]</a></p>
+<h3>ພືດ ແລະ ດອກໄມ້</h3><p>ບາງຊະນິດທີ່ FDA ລະບຸວ່າອາດເປັນອັນຕະລາຍ (ຊື່ພາສາອັງກິດ): Aloe vera, Amaryllis, Azalea / Rhododendron, Castor bean, Chrysanthemum, English ivy, Golden pothos, Hibiscus, Hydrangea, Kalanchoe, Oleander, Philodendron, Poinsettia, Sago palm, Tulip / Hyacinth (ໂດຍສະເພາະຫົວ), Daffodil, ແລະ ລິລລີ່ຫຼາຍຊະນິດ. <a href="#ref6">[6]</a></p>
+<p class="note">ຄວາມເປັນພິດຂຶ້ນກັບຊະນິດສັດ ປະລິມານ ແລະ ສ່ວນຂອງພືດທີ່ກິນ (ຫົວ ໃບ ຫຼື ດອກ). ບາງຊະນິດພິດເລັກນ້ອຍ ແຕ່ບາງຊະນິດເຮັດໃຫ້ເຈັບປ່ວຍຮຸນແຮງ ຫຼື ເສຍຊີວິດ. ຖ້າສົງໄສວ່າສັດກິນ ໃຫ້ຕິດຕໍ່ສັດຕະວະແພດ ຫຼື ສູນພິດວິທະຍາສັດທັນທີ ຢ່າລໍຖ້າ. <a href="#ref6">[6]</a></p></section>
+<section id="medicine" class="warning"><h2>💊 ຄວາມປອດໄພໃນການໃຊ້ຢາ</h2><p>ຢ່າໃຫ້ຢາຂອງຄົນ ຫຼື ຢາຂອງສັດໂຕອື່ນ ໂດຍບໍ່ມີຄຳແນະນຳຈາກສັດຕະວະແພດ. <strong>ຢາພາຣາເຊຕາມອນ (acetaminophen) ອາດເຮັດໃຫ້ແມວເສຍຊີວິດໄດ້.</strong> <a href="#ref6">[6]</a></p><p>ຢາແກ້ປວດຂອງຄົນກຸ່ມ NSAID ເຊັ່ນ aspirin, ibuprofen ແລະ naproxen ອາດບໍ່ເໝາະ ແລະ ອາດເປັນອັນຕະລາຍຕໍ່ສັດລ້ຽງ. ຢາກຳຈັດເຫັບ-ໝັດສຳລັບໝາກໍບໍ່ຄວນໃຊ້ກັບແມວ. <a href="#ref6">[6]</a></p></section>
+<section id="game"><h2>🎮 ເກມທົດສອບຄວາມຮູ້</h2><p class="note">ຄຳຖາມອີງຕາມຂໍ້ມູນໃນໜ້ານີ້ ແລະ ແຍກຊະນິດສັດຊັດເຈນ. ຄຳຕອບບໍ່ໃຊ້ຄຳວ່າ “ປອດໄພ” ໂດຍບໍ່ມີເງື່ອນໄຂ. <a href="#ref5">[5]</a></p>
+<div id="qz"><div class="meter"><i id="pg"></i></div><h3 id="qt"></h3><div id="qo"></div><p id="fb" aria-live="polite"></p><button class="btn" id="nx" hidden>ຕໍ່ໄປ ➜</button></div></section>
+<section id="references"><h2>📚 ແຫຼ່ງອ້າງອີງ</h2><ol class="refs"><li id="ref1"><a href="https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf">WSAVA — Guidelines for the vaccination of dogs and cats (2024)</a></li><li id="ref2"><a href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets">ASPCA — People Foods to Avoid Feeding Your Pets</a></li><li id="ref3"><a href="https://www.vet.cornell.edu/departments/cornell-feline-health-center/health-information/feline-health-topics/how-often-should-you-feed-your-cat">Cornell Feline Health Center — How Often Should You Feed Your Cat?</a></li><li id="ref4"><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease">Cornell Feline Health Center — Feline Lower Urinary Tract Disease</a></li><li id="ref5"><a href="https://www.aspcapro.org/sites/default/files/apcc-food-magnet.pdf">ASPCApro — Pet food safety reference (PDF)</a></li><li id="ref6"><a href="https://www.fda.gov/animal-veterinary/animal-health-literacy/potentially-dangerous-items-your-pet">FDA — Potentially Dangerous Items for Your Pet</a></li></ol><p class="note">ຂໍ້ມູນອາຫານ ແລະ ອັນຕະລາຍໃນເຮືອນອ້າງອີງຈາກ ASPCA ແລະ FDA (ໜ້າ FDA ລະບຸວ່າເນື້ອຫາປັບປຸງຫຼ້າສຸດ 28 ກຸມພາ 2023). ປັບປຸງໜ້າເວັບ: 3 ທັນວາ 2026.</p></section>
+</main><footer><p>© 2026 Pet Care</p><p>ຮັກ ແລະ ດູແລສັດລ້ຽງຢ່າງຮັບຜິດຊອບ</p></footer>
+<button id="top" aria-label="ກັບຂຶ້ນເທິງ">↑</button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="ເມນູ">
+<div class="dr-head"><strong>🐾 Pet Care</strong><button type="button" class="dr-x" id="dr-x" aria-label="ປິດເມນູ">✕</button></div>
+<div class="dr-body" id="dr-body"></div>
+<div class="dr-foot" id="dr-foot"></div>
+</aside>
+<div id="cm" role="menu" aria-label="ເມນູລັດ" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+document.documentElement.classList.add("js");
+const $=x=>document.querySelector(x),$$=x=>[...document.querySelectorAll(x)];
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* progress bar + back to top */
+addEventListener("scroll",()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$("#bar").style.width=p*100+"%";$("#top").classList.toggle("show",h.scrollTop>600)},{passive:true});
+$("#top").onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+/* reveal + active nav */
+const secs=$$("main section");secs.forEach(x=>x.classList.add("rv"));
+const navEl=$("nav");
+function markNav(id){$$("nav a").forEach(a=>{const on=a.hash==="#"+id;a.classList.toggle("on",on);if(on&&navEl.scrollWidth>navEl.clientWidth)navEl.scrollTo({left:a.offsetLeft-(navEl.clientWidth-a.offsetWidth)/2,behavior:reduce?"auto":"smooth"})})}
+const io=new IntersectionObserver(es=>es.forEach(t=>{if(t.isIntersecting){t.target.classList.add("in");markNav(t.target.id)}}),{rootMargin:"-30% 0px -60% 0px"});
+const io2=new IntersectionObserver(es=>es.forEach(t=>t.isIntersecting&&t.target.classList.add("in")),{threshold:.05});
+secs.forEach(x=>{io.observe(x);io2.observe(x)});
+/* food checker */
+const F=[
+["ຊັອກໂກແລັດ","dc","high","ຊັອກໂກແລັດດຳ ແລະ ຜົງໂກໂກ້ສ່ຽງກວ່າຊັອກໂກແລັດຂາວ"],
+["ກາເຟ / ຄາເຟອີນ","dc","high","ລວມຊາ ນ້ຳອັດລົມ ແລະ ເຄື່ອງດື່ມຊູກຳລັງ"],
+["ໝາກອະງຸ່ນ / ລູກເກດ","d","high","ອາດເຮັດໃຫ້ໄຕວາຍໃນໝາ. ຢ່າສະຫຼຸບວ່າແມວປອດໄພ"],
+["ຫົວຜັກບົ່ວ / ຜັກທຽມ","dc","high","ທຳລາຍເມັດເລືອດແດງ ແມວໄວກວ່າໝາ"],
+["Xylitol","d","high","ມີໃນ chewing gum ລູກອມ ຢາຖູແຂ້ວບາງຜະລິດຕະພັນ"],
+["ໝາກມາກາເດເມຍ","d","high","ອ່ອນເພຍ ເດີນຊ້ຽງ ຮາກ ສັ່ນ"],
+["ເຫຼົ້າ / ແປ້ງປັງດິບ","dc","high","ແປ້ງດິບຟູໃນກະເພາະ ອາດທ້ອງອືດ ແລະ ບິດ"],
+["ອະໂວກາໂດ","o","high","ສ່ຽງຕໍ່ຫົວໃຈ ແລະ ເສຍຊີວິດໃນນົກ ແລະ ກະຕ່າຍ"],
+["ອະໂວກາໂດ","dc","mid","ພິດເລັກນ້ອຍ ແຕ່ເມັດອາດຕິດລຳໄສ້"],
+["ດອກລິລລີ່","c","high","ອາດເຮັດໃຫ້ໄຕວາຍຮຸນແຮງ. ໂທຫາສັດຕະວະແພດທັນທີ"],
+["ພາຣາເຊຕາມອນ (acetaminophen)","c","high","ອາດເຮັດໃຫ້ແມວເສຍຊີວິດ"],
+["ນົມ / ຜະລິດຕະພັນນົມ","dc","mid","ອາດຖອກທ້ອງ ເພາະ lactase ໜ້ອຍ"],
+["ເກືອ / ອາຫານເຄັມ","dc","mid","ຫິວນ້ຳ ຍ່ຽວຫຼາຍ ຮຸນແຮງອາດຊັກ"],
+["ກະດູກ","dc","mid","ບາດແຜ ຫຼື ລຳໄສ້ອຸດຕັນ ອາດຕ້ອງຜ່າຕັດ"],
+["ເນື້ອ / ໄຂ່ດິບ","dc","mid","ມີຄວາມສ່ຽງເຊື້ອ Salmonella ແລະ E. coli"],
+["ໝາກສົ້ມ (citrus)","dc","mid","ເນື້ອໜ້ອຍໜຶ່ງ ມັກທ້ອງຕຶງເລັກນ້ອຍ ເປືອກ/ເມັດລະຄາຍເຄືອງ"]];
+const L={high:"⛔ ອັນຕະລາຍ",mid:"⚠️ ລະວັງ"},N={d:"🐶",c:"🐱",o:"🐦🐰"};
+let sp="all";
+function draw(){const q=$("#q").value.trim().toLowerCase();let r=F.filter(f=>(sp==="all"||f[1].includes(sp))&&(f[0]+" "+f[3]).toLowerCase().includes(q)),b=$("#res");
+if(sp==="all"){const m=new Map();r.forEach(f=>{const e=m.get(f[0]);if(!e)m.set(f[0],{s:f[1],l:f[2],t:[[f[1],f[3]]]});else{e.s+=f[1];if(f[2]==="high")e.l="high";e.t.push([f[1],f[3]])}});
+r=[...m].map(([n,e])=>[n,[...new Set(e.s)].join(""),e.l,e.t.length>1?e.t.map(x=>[...x[0]].map(k=>N[k]).join("")+" "+x[1]).join("\n"):e.t[0][1]])}
+b.textContent="";r.forEach(f=>{const d=document.createElement("div");d.className="fc "+f[2];d.innerHTML="<b></b><span></span><br><small></small>";d.children[0].textContent=f[0]+" "+[...f[1]].map(k=>N[k]).join(" ");d.children[1].textContent=L[f[2]];d.children[3].textContent=f[3];b.append(d)});
+$("#cnt").textContent=r.length?"ພົບ "+r.length+" ລາຍການ":"ບໍ່ພົບໃນລາຍການນີ້ ບໍ່ໄດ້ໝາຍຄວາມວ່າປອດໄພ. ກະລຸນາຖາມສັດຕະວະແພດ.";}
+$("#q").oninput=draw;$$(".chip").forEach(c=>c.onclick=()=>{sp=c.dataset.s;$$(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));draw()});draw();
+/* quiz */
+const Q=[
+["ແມວເບັ່ງຍ່ຽວແຕ່ຍ່ຽວບໍ່ອອກ ຄວນເຮັດແນວໃດ?",["ລໍຖ້າເບິ່ງອາການ 1–2 ມື້","ພາໄປຫາສັດຕະວະແພດທັນທີ","ໃຫ້ຢາແກ້ປວດຂອງຄົນ"],1,"ເປັນສັນຍານອັນຕະລາຍ ຕ້ອງພົບສັດຕະວະແພດທັນທີ."],
+["ຢາພາຣາເຊຕາມອນ (acetaminophen) ອັນຕະລາຍຮຸນແຮງໂດຍສະເພາະຕໍ່ສັດຊະນິດໃດ?",["ບໍ່ອັນຕະລາຍຕໍ່ສັດໃດ","ປອດໄພຖ້າແບ່ງເຄິ່ງເມັດ","ແມວ"],2,"ອາດເຮັດໃຫ້ແມວເສຍຊີວິດໄດ້."],
+["ສົງໄສວ່າແມວກິນດອກລິລລີ່ ຄວນເຮັດແນວໃດ?",["ຕິດຕໍ່ສັດຕະວະແພດທັນທີ ບໍ່ລໍຖ້າອາການ","ລໍຖ້າເບິ່ງວ່າມີອາການບໍ","ໃຫ້ກິນນ້ຳຫຼາຍໆ ແລ້ວເບິ່ງຕໍ່"],0,"ລິລລີ່ບາງກຸ່ມອາດເຮັດໃຫ້ແມວໄຕວາຍຮຸນແຮງ."],
+["ອະໂວກາໂດເປັນອັນຕະລາຍຮຸນແຮງໂດຍສະເພາະຕໍ່ສັດຊະນິດໃດ?",["ແມວເທົ່ານັ້ນ","ນົກ ແລະ ກະຕ່າຍ","ບໍ່ເປັນອັນຕະລາຍຕໍ່ສັດໃດ"],1,"ສຳລັບໝາ ແລະ ແມວພິດເລັກນ້ອຍ ແຕ່ນົກ ແລະ ກະຕ່າຍອາດເສຍຊີວິດ."],
+["ສົງໄສວ່າສັດກິນຊັອກໂກແລັດ ສິ່ງທີ່ຄວນເຮັດຄືຫຍັງ?",["ໃຫ້ກິນນົມແກ້ພິດ","ບັນທຶກຊະນິດ ແລະ ປະລິມານ ແລ້ວຕິດຕໍ່ສັດຕະວະແພດ","ລໍຖ້າຈົນມີອາການ"],1,"ນົມອາດເຮັດໃຫ້ຖອກທ້ອງ ແລະ ຂໍ້ມູນຊະນິດ/ປະລິມານຊ່ວຍສັດຕະວະແພດຕັດສິນໃຈ."]];
+let i=0,sc=0,done=false;
+function show(){done=false;const q=Q[i];$("#pg").style.width=i/Q.length*100+"%";$("#qt").textContent=(i+1)+"/"+Q.length+" · "+q[0];$("#fb").textContent="";$("#nx").hidden=true;
+const o=$("#qo");o.textContent="";q[1].forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(k,b);o.append(b)})}
+function pick(k,b){if(done)return;done=true;const q=Q[i],bs=$$(".opt");bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add("ok");
+if(k===q[2]){sc++;$("#fb").textContent="✅ ຖືກຕ້ອງ! "+q[3]}else{b.classList.add("no");$("#fb").textContent="❌ ຍັງບໍ່ຖືກ. "+q[3]}
+$("#nx").hidden=false;$("#nx").textContent=i===Q.length-1?"ເບິ່ງຜົນ 🏁":"ຕໍ່ໄປ ➜"}
+function rain(){if(reduce)return;for(let n=0;n<18;n++){const e=document.createElement("span");e.className="fall";e.textContent=["🐾","🐶","🐱","⭐"][n%4];e.style.left=Math.random()*95+"vw";e.style.animationDelay=Math.random()*.8+"s";document.body.append(e);setTimeout(()=>e.remove(),3200)}}
+$("#nx").onclick=()=>{if(++i<Q.length)return show();$("#pg").style.width="100%";$("#qt").textContent="ໄດ້ "+sc+" / "+Q.length+" ຄະແນນ";$("#qo").textContent="";
+$("#fb").textContent=sc===Q.length?"🎉 ເກັ່ງຫຼາຍ! ເຕັມຄະແນນ":sc>=3?"👍 ດີແລ້ວ ລອງທົບທວນໜ້າດ້ານເທິງອີກຄັ້ງ":"📖 ລອງອ່ານຂໍ້ມູນດ້ານເທິງແລ້ວຫຼິ້ນໃໝ່";
+if(sc>=3)rain();const b=$("#nx");b.textContent="ຫຼິ້ນໃໝ່ 🔄";b.onclick=()=>{i=0;sc=0;b.onclick=null;location.hash="#game";restart()}};
+function restart(){$("#nx").onclick=nextFn;show()}
+const nextFn=$("#nx").onclick;show();
+
+/* ===== ຕັ້ງຄ່າຂໍ້ມູນຮ້ານ: ແກ້ສະເພາະສ່ວນນີ້ກ່ອນນຳເວັບຂຶ້ນອອນໄລນ໌ =====
+   ຊ່ອງໃດທີ່ປ່ອຍວ່າງ "" ຈະບໍ່ສະແດງໃນໜ້າເວັບ (ບໍ່ມີປຸ່ມເປົ່າ ຫຼື ຂໍ້ຄວາມຕົວຢ່າງ) */
+const BUSINESS = {
+  address: "",        // ທີ່ຢູ່ຮ້ານ
+  hours: "",          // ວັນ ແລະ ເວລາເປີດ-ປິດ
+  phone: "",          // ຕົວຢ່າງ: +85620xxxxxxxx
+  email: "",          // ອີເມວຮ້ານ (ຕ້ອງມີ ຈຶ່ງຈະເປີດຮັບຈອງຜ່ານຟອມໄດ້)
+  chatUrl: "https://line.me/ti/p/8atD2yzGnU",        // ລິ້ງ WhatsApp / Messenger / LINE
+  socialUrl: "",      // ລິ້ງ Facebook Page ຫຼື ແອັບຂອງຮ້ານ
+  mapUrl: "",         // ລິ້ງ Google Maps ຂອງຮ້ານ
+  emergencyName: "",  // ຊື່ຄລີນິກສັດສຸກເສີນ
+  emergencyPhone: ""  // ເບີຄລີນິກສັດສຸກເສີນ
+};
+const clean = v => (v || "").trim();
+function setText(sel, raw) {
+  const v = clean(raw);
+  $$(sel).forEach(el => { const row = el.closest("p"); el.textContent = v; if (row) row.hidden = !v; });
+}
+function setLink(sel, raw, href, external) {
+  const v = clean(raw);
+  $$(sel).forEach(el => {
+    if (!v) { el.hidden = true; return; }
+    el.href = href(v);
+    if (external) { el.target = "_blank"; el.rel = "noopener"; }
+  });
+}
+setText("[data-business-address]", BUSINESS.address);
+setText("[data-business-hours]", BUSINESS.hours);
+setLink("[data-phone-link]", BUSINESS.phone, v => "tel:" + v.replace(/[^\d+]/g, ""));
+setLink("[data-email-link]", BUSINESS.email, v => "mailto:" + v);
+setLink("[data-chat-link]", BUSINESS.chatUrl, v => v, true);
+setLink("[data-social-link]", BUSINESS.socialUrl, v => v, true);
+setLink("[data-map-link]", BUSINESS.mapUrl, v => v, true);
+$$(".contact-actions").forEach(g => { if (!g.querySelector("a:not([hidden])")) g.hidden = true; });
+$$("[data-contact-card]").forEach(c => { if (!c.querySelector("p:not([hidden]),.contact-actions:not([hidden])")) c.hidden = true; });
+
+/* emergency clinic */
+const ecBox = $("#emergency-contact"), ecName = clean(BUSINESS.emergencyName), ecPhone = clean(BUSINESS.emergencyPhone);
+if (ecBox && ecPhone) {
+  const s = document.createElement("strong");
+  s.textContent = "🚑 ຄລີນິກສັດສຸກເສີນ" + (ecName ? " (" + ecName + ")" : "") + ": ";
+  const a = document.createElement("a");
+  a.href = "tel:" + ecPhone.replace(/[^\d+]/g, ""); a.textContent = ecPhone;
+  ecBox.append(s, a); ecBox.hidden = false;
+}
+
+/* booking form */
+const bookingForm = $("#booking-form");
+if (bookingForm) {
+  const now = new Date(), pad = n => String(n).padStart(2, "0");
+  bookingForm.elements.date.min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  const mail = clean(BUSINESS.email);
+  if (!mail) {
+    bookingForm.querySelector("button[type=submit]").disabled = true;
+    bookingForm.querySelector(".small-note").textContent = "ຍັງບໍ່ເປີດຮັບຈອງຜ່ານໜ້ານີ້ ກະລຸນາຕິດຕໍ່ຮ້ານໂດຍກົງ.";
+  }
+  const LBL = { owner: "ຊື່ຜູ້ຕິດຕໍ່", phone: "ເບີໂທ", pet: "ຊື່ສັດລ້ຽງ", species: "ປະເພດສັດ", service: "ບໍລິການ", date: "ວັນທີຕ້ອງການ", time: "ເວລາ", duration: "ໄລຍະເວລາ", notes: "ຂໍ້ມູນເພີ່ມເຕີມ" };
+  bookingForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!mail) return;
+    const body = [...new FormData(bookingForm).entries()]
+      .filter(([, v]) => String(v).trim())
+      .map(([k, v]) => (LBL[k] || k) + ": " + String(v).trim()).join("\n");
+    location.href = "mailto:" + mail + "?subject=" + encodeURIComponent("ຄຳຂໍຈອງບໍລິການດູແລສັດ") + "&body=" + encodeURIComponent(body);
+  });
+}
+
+/* ===== Drawer + context menu ===== */
+(function () {
+  const drawer = $("#drawer"), scrim = $("#scrim"), btn = $("#menu-btn"), body = $("#dr-body"), foot = $("#dr-foot");
+  const cm = $("#cm"), toast = $("#toast");
+  const beh = () => ({ behavior: reduce ? "auto" : "smooth" });
+  const chat = clean(BUSINESS.chatUrl), tel = clean(BUSINESS.phone);
+
+  /* --- drawer --- */
+  const lbl = {};
+  $$("nav a").forEach(a => { lbl[a.hash.slice(1)] = a.textContent.trim(); });
+  const GROUPS = [
+    ["ດ່ວນ", [["emergency", "🚑", 1]]],
+    ["ບໍລິການ", [["shop", "🛍️"], ["care-service", "🐾"]]],
+    ["ຄວາມຮູ້", [["vaccines", "💉"], ["food", "🍽️"], ["home", "🏠"], ["medicine", "💊"]]],
+    ["ເຄື່ອງມື", [["checker", "🔍"], ["game", "🎮"]]],
+    ["ອື່ນໆ", [["references", "📚"]]]
+  ];
+  GROUPS.forEach(([title, items]) => {
+    const h = document.createElement("h3"); h.textContent = title; body.append(h);
+    items.forEach(([id, icon, urgent]) => {
+      if (!lbl[id]) return;
+      const a = document.createElement("a"); a.href = "#" + id; a.dataset.id = id;
+      if (urgent) a.className = "urgent";
+      const i = document.createElement("span"); i.textContent = icon; i.setAttribute("aria-hidden", "true");
+      const s = document.createElement("span"); s.textContent = lbl[id];
+      a.append(i, s); a.onclick = () => closeDr(false); body.append(a);
+    });
+  });
+  if (chat) { const a = document.createElement("a"); a.className = "action-link"; a.href = chat; a.target = "_blank"; a.rel = "noopener"; a.textContent = "💬 ແຊັດສອບຖາມ"; foot.append(a); }
+  if (tel) { const a = document.createElement("a"); a.className = "action-link"; a.href = "tel:" + tel.replace(/[^\d+]/g, ""); a.textContent = "📞 ໂທຫາຮ້ານ"; foot.append(a); }
+  const pb = document.createElement("button"); pb.type = "button"; pb.className = "chip"; pb.textContent = "🖨️ ພິມໜ້ານີ້";
+  pb.onclick = () => { closeDr(false); setTimeout(() => print(), 300); }; foot.append(pb);
+
+  let lastFocus = null;
+  const isOpen = () => drawer.classList.contains("open");
+  function markCur() {
+    const on = $("nav a.on"), id = on ? on.hash.slice(1) : "";
+    $$("#dr-body a").forEach(a => { if (a.dataset.id === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  function openDr() {
+    closeCm();
+    lastFocus = document.activeElement; markCur();
+    drawer.classList.add("open"); scrim.classList.add("on"); document.body.classList.add("lock");
+    btn.setAttribute("aria-expanded", "true");
+    $("#dr-x").focus();
+  }
+  function closeDr(restore = true) {
+    if (!isOpen()) return;
+    drawer.classList.remove("open"); scrim.classList.remove("on"); document.body.classList.remove("lock");
+    btn.setAttribute("aria-expanded", "false");
+    if (restore && lastFocus) lastFocus.focus();
+  }
+  btn.onclick = () => (isOpen() ? closeDr() : openDr());
+  $("#dr-x").onclick = () => closeDr();
+  scrim.onclick = () => closeDr();
+  let sx = 0, sy = 0;
+  drawer.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  drawer.addEventListener("touchend", e => {
+    const t = e.changedTouches[0];
+    if (t.clientX - sx < -60 && Math.abs(t.clientY - sy) < 40) closeDr();
+  }, { passive: true });
+
+  /* --- context menu --- */
+  let tt, prevFocus = null;
+  function say(m) { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1800); }
+  async function copy(t) {
+    try { await navigator.clipboard.writeText(t); say("ສຳເນົາແລ້ວ ✓"); }
+    catch (_) {
+      const x = document.createElement("textarea"); x.value = t; x.style.cssText = "position:fixed;opacity:0";
+      document.body.append(x); x.select(); let ok = false;
+      try { ok = document.execCommand("copy"); } catch (__) {}
+      x.remove(); say(ok ? "ສຳເນົາແລ້ວ ✓" : "ສຳເນົາບໍ່ໄດ້");
+    }
+  }
+  const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView(beh()); };
+
+  function build(t) {
+    const ctx = [], sel = (getSelection().toString() || "").trim();
+    const a = t.closest("a[href]"), fc = t.closest(".fc"), sec = t.closest("main section");
+    if (sel) {
+      ctx.push(["📋", "ສຳເນົາຂໍ້ຄວາມທີ່ເລືອກ", () => copy(sel)]);
+      ctx.push(["🔍", "ກວດໃນຕົວກວດອາຫານ", () => {
+        const q = $("#q"); q.value = sel.slice(0, 40); q.dispatchEvent(new Event("input")); go("checker");
+      }]);
+    }
+    if (a) {
+      const h = a.href;
+      if (a.hash && a.origin === location.origin && a.pathname === location.pathname) ctx.push(["➡️", "ໄປທີ່ສ່ວນນີ້", () => { go(a.hash.slice(1)); }]);
+      else if (/^https?:/.test(h)) ctx.push(["↗️", "ເປີດລິ້ງໃນແທັບໃໝ່", () => window.open(h, "_blank", "noopener")]);
+      ctx.push(["📎", "ສຳເນົາລິ້ງ", () => copy(h)]);
+    }
+    if (fc) ctx.push(["📋", "ສຳເນົາຂໍ້ມູນລາຍການນີ້", () => copy(fc.innerText.replace(/\n+/g, " — ").trim())]);
+    if (sec) ctx.push(["🔗", "ສຳເນົາລິ້ງສ່ວນນີ້", () => copy(location.href.split("#")[0] + "#" + sec.id)]);
+    const gen = [
+      ["☰", "ເປີດເມນູ", openDr],
+      ["🚑", "ເຫດສຸກເສີນ", () => go("emergency"), "danger"],
+      ["⬆️", "ຂຶ້ນເທິງສຸດ", () => scrollTo(Object.assign({ top: 0 }, beh()))]
+    ];
+    if (chat) gen.push(["💬", "ແຊັດສອບຖາມຮ້ານ", () => window.open(chat, "_blank", "noopener")]);
+    gen.push(["🖨️", "ພິມໜ້ານີ້", () => print()]);
+    return ctx.length ? [...ctx, 0, ...gen] : gen;
+  }
+
+  function showCm(x, y, t) {
+    cm.textContent = "";
+    const sec = t.closest("main section"), h2 = sec && sec.querySelector("h2");
+    if (h2) { const d = document.createElement("div"); d.className = "cm-t"; d.textContent = h2.textContent; cm.append(d); }
+    build(t).forEach(it => {
+      if (!it) { cm.append(document.createElement("hr")); return; }
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem");
+      if (it[3]) b.className = it[3];
+      const i = document.createElement("span"); i.textContent = it[0]; i.setAttribute("aria-hidden", "true");
+      const s = document.createElement("span"); s.textContent = it[1];
+      b.append(i, s); b.onclick = () => { closeCm(); it[2](); }; cm.append(b);
+    });
+    cm.hidden = false; cm.style.left = "0px"; cm.style.top = "0px";
+    const w = cm.offsetWidth, h = cm.offsetHeight;
+    cm.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + "px";
+    cm.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + "px";
+    cm.querySelector("button").focus({ preventScroll: true });
+  }
+  function closeCm(restore) {
+    if (cm.hidden) return;
+    cm.hidden = true; cm.textContent = "";
+    if (restore === true && prevFocus && prevFocus.focus) prevFocus.focus();
+  }
+
+  addEventListener("contextmenu", e => {
+    const t = e.target;
+    if (!(t instanceof Element) || e.shiftKey || isOpen() || t.closest("input,textarea,select,[contenteditable=true]")) { closeCm(); return; }
+    e.preventDefault();
+    let x = e.clientX, y = e.clientY;
+    if (!x && !y) { const r = t.getBoundingClientRect(); x = r.left + 8; y = Math.min(r.bottom, innerHeight - 8); }
+    prevFocus = document.activeElement;
+    showCm(x, y, t);
+  });
+  addEventListener("pointerdown", e => { if (!cm.hidden && !cm.contains(e.target)) closeCm(); }, true);
+  addEventListener("scroll", () => closeCm(), { passive: true });
+  addEventListener("resize", () => closeCm());
+  addEventListener("blur", () => closeCm());
+
+  addEventListener("keydown", e => {
+    if (!cm.hidden) {
+      const bs = [...cm.querySelectorAll("button")], k = bs.indexOf(document.activeElement);
+      if (e.key === "Escape") { e.preventDefault(); closeCm(true); return; }
+      if (e.key === "ArrowDown") { e.preventDefault(); bs[(k + 1) % bs.length].focus(); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); bs[(k - 1 + bs.length) % bs.length].focus(); return; }
+      if (e.key === "Home") { e.preventDefault(); bs[0].focus(); return; }
+      if (e.key === "End") { e.preventDefault(); bs[bs.length - 1].focus(); return; }
+      if (e.key === "Tab") { closeCm(true); return; }
+    }
+    if (!isOpen()) return;
+    if (e.key === "Escape") { closeDr(); return; }
+    if (e.key === "Tab") {
+      const f = [...drawer.querySelectorAll("a[href],button")], first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
